@@ -1,2 +1,24 @@
 # bookmarklets
 My collection of bookmarklets and browser scripts for Tealium, debugging, and everyday workflows.
+
+## Tealium merge exporter
+
+Open the two-version merge wizard in Tealium iQ, wait for the change lists, then click the installed bookmarklet. Extract the downloaded ZIP into a fresh folder and open it in VS Code. Source Control shows incoming edits against your current version using the common ancestor. If accepting a whole item could overwrite a current edit, inspect `MERGE-RISKS.json` before accepting it in Tealium.
+
+[Bookmarklet URL](bookmarklet-urls/tealium-merge-exporter/export-tealium-merge.bookmarklet.txt) · [Readable source](tealium-merge-exporter/export-tealium-merge.js)
+
+## Tealium release notes
+
+Open a profile in Tealium iQ and click the bookmarklet. It starts with the loaded ancestor revision. Use **Change revision** to review another cached version. Select the changes to include, edit the Excel preview, then click **Copy Excel row** and paste into the first empty **RELEASE DATE** cell. Draft edits are kept while the dialog is open.
+
+[Bookmarklet URL](bookmarklet-urls/tealium-release-notes-scraper/tealium-release-notes.bookmarklet.txt) · [Readable source](tealium-release-notes-scraper/tealium-release-notes.js)
+
+## Install a bookmarklet
+
+Open its bookmarklet URL file on GitHub and copy the full single line starting with `javascript:`. Create a browser bookmark, give it a name, and paste that line into the URL field. Click the bookmark on the page where the tool runs. To update an installed bookmark, replace its URL with the newly generated one.
+
+## Add a script
+
+Put a standalone browser `.js` file in its tool folder. On a source or build change pushed to `main`, GitHub Actions updates the corresponding files in `bookmarklet-urls/`. Renaming or deleting a source removes its old URL. The workflow commits generated changes using the repository token, so the repository must allow the workflow to write to `main`.
+
+To build locally, stage new JavaScript files so Git can discover them, then run `python tools/build_bookmarklets.py`.

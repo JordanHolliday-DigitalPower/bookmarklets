@@ -1,0 +1,41 @@
+name: Build bookmarklets
+on:
+  push:
+    branches: [main]
+    paths:
+      - "**/*.js"
+      - "tools/build_bookmarklets.py"
+      - ".github/workflows/bookmarklets.yml"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: bookmarklets-main
+  cancel-in-progress: false
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v7.0.1
+        with:
+          ref: main
+      - name: Update changed bookmarklet URLs
+        shell: bash
+        run: |
+          set -eu
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          for attempt in 1 2 3; do
+            git fetch --depth=1 origin main
+            git checkout --detach FETCH_HEAD
+            python3 tools/build_bookmarklets.py
+            if [[ -z "$(git status --porcelain -- bookmarklet-urls/)" ]]; then exit 0; fi
+            git add -A -- bookmarklet-urls/
+            git commit -m "Update generated bookmarklets"
+            if git push origin HEAD:refs/heads/main; then exit 0; fi
+          done
+          exit 1
