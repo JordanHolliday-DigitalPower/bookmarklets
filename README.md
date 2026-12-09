@@ -13,6 +13,12 @@ Open a profile in Tealium iQ and click the bookmarklet. It starts with the loade
 
 [Bookmarklet URL](bookmarklet-urls/tealium-release-notes-scraper/tealium-release-notes.bookmarklet.txt) · [Readable source](tealium-release-notes-scraper/tealium-release-notes.js)
 
+## Tealium merge comment
+
+Open a profile in Tealium iQ, or the merge wizard, and click the bookmarklet. It shows the next available version number with a copy button. This is the highest cached version in the same series (for example 3.1.x) as the most recently created version, plus one. Only titles that start with `V x.y.z` count. **Based on** defaults to the loaded version. In the merge wizard, the first **Merged versions** row starts with the incoming version. Click **Add version** to add a row for each merged version. Then tick the environments under **Published to**. These are Dev, QA, Prod and any custom publish targets. Versions named like `V 3.1.146 DEV (Product normalization fix)` appear as `V 3.1.146 DEV` after **Based on** and `V 3.1.146 (Product normalization fix)` after **Merged**. Titles in any other format are copied as written. Edit the comment if needed, then click **Copy comment**. After a manual edit, selection changes no longer update the comment until you click **Regenerate**.
+
+[Bookmarklet URL](bookmarklet-urls/tealium-merge-comment-builder/tealium-merge-comment.bookmarklet.txt) · [Readable source](tealium-merge-comment-builder/tealium-merge-comment.js)
+
 ## Install a bookmarklet
 
 Open its bookmarklet URL file on GitHub and copy the full single line starting with `javascript:`. Create a browser bookmark, give it a name, and paste that line into the URL field. Click the bookmark on the page where the tool runs. To update an installed bookmark, replace its URL with the newly generated one.
